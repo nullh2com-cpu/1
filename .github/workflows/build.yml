@@ -6,7 +6,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -47,3 +47,10 @@ jobs:
           path: ${{ env.PROJECT_ROOT }}/build/libs/*.jar
           if-no-files-found: error
           retention-days: 14
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.${{ github.run_number }}
+          name: Celestial Target ESP v0.1.${{ github.run_number }}
+          generate_release_notes: true
+          files: ${{ env.PROJECT_ROOT }}/build/libs/*.jar
