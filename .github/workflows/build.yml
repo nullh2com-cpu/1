@@ -36,6 +36,7 @@ jobs:
             find project -maxdepth 4 -type f
             exit 1
           fi
+          install -D patches/CelestialTargetEspClient.java "$ROOT/src/main/java/dev/celestial/targetesp/CelestialTargetEspClient.java"
           echo "PROJECT_ROOT=$ROOT" >> "$GITHUB_ENV"
       - name: Build mod
         run: gradle --no-daemon -p "$PROJECT_ROOT" clean build
